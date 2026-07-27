@@ -10,13 +10,6 @@ public class Contract extends Notifiable {
         return this;
     }
 
-    public Contract isNotNull(Object value, String Key){
-        if(value == null){
-            addNotification(Key, "O valor não pode ser nulo");
-        }
-        return this;
-    }
-
     public Contract isNotNullOrWhiteSpace(String key, String value){
         if(value == null || value.isBlank()){
             addNotification(key, "O valor não pode ser nulo ou ter espaços em branco.");
@@ -36,28 +29,28 @@ public class Contract extends Notifiable {
     }
 
     public Contract minLength(String key, int min, String value){
-        if(value != null && value.length() < min){
+        if(value.length() < min){
             addNotification(key, "A quantidade mínima de caracteres é " + min);
         }
         return this;
     }
 
     public Contract maxLength(String key,int max, String value ){
-        if(value!= null && value.length() > max){
-            addNotification(key, "A quantidade máxima de caracteres é" + max);
+        if(value.length() > max){
+            addNotification(key, "A quantidade máxima de caracteres é " + max);
         }
         return this;
     }
 
     public Contract hasLength(String value, int equal, String key) {
-        if (value != null && value.length() != equal) {
+        if (value.length() != equal) {
             addNotification(key, "A quantidade de caracteres deve ser igual a " + equal);
         }
         return this;
     }
 
     public Contract isRepeatedSequence(String value, String key) {
-        if (value != null && value.length() > 1) {
+        if (value.length() > 1) {
             // Verifica se todos os caracteres da string são iguais
             boolean allEqual = value.chars().allMatch(c -> c == value.charAt(0));
             if (allEqual) {
@@ -68,7 +61,7 @@ public class Contract extends Notifiable {
     }
 
     public Contract validCnpj(String value, String key) {
-        if (value != null && (!value.isEmpty())) {
+        if (!value.isEmpty()) {
             // Remove caracteres não numéricos caso venha com máscara
             String cleanCnpj = value.replaceAll("\\D", "");
             if (cleanCnpj.length() != 14 || !validateDigitCalculation(cleanCnpj)) {
@@ -110,7 +103,7 @@ public class Contract extends Notifiable {
 
     public Contract isEmail(String value, String key) {
         String regex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
-        if (value != null && value.length() <= 254 && !Pattern.matches(regex, value)) {
+        if (value.length() <= 254 && !Pattern.matches(regex, value)) {
             addNotification(key, "Formato de E-mail inválido.");
         }
         return this;
@@ -118,14 +111,14 @@ public class Contract extends Notifiable {
 
     public Contract isStrongPassword(String value, String key) {
         String regex = "^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*(),.?\":{}|<>]).+$";
-        if (value != null && value.length() <= 20 && !Pattern.matches(regex, value)) {
+        if (value.length() <= 20 && !Pattern.matches(regex, value)) {
             addNotification(key, "A senha deve conter maiúsculas, minúsculas, números e caracteres especiais.");
         }
         return this;
     }
 
     public Contract hasNoSpaces(String value, String key) {
-        if (value != null && value.contains(" ")) {
+        if (value.contains(" ")) {
             addNotification(key, "Não pode haver espaços em branco no meio.");
         }
         return this;
@@ -133,14 +126,14 @@ public class Contract extends Notifiable {
 
     public Contract isPhoneNumber(String value, String key) {
         String regex = "^(\\+55\\s?)?(\\(?\\d{2}\\)?\\s?)?\\d{4,5}-?\\d{4}$";
-        if (value != null && value.length() <= 20 && !Pattern.matches(regex, value)) {
+        if (value.length() <= 20 && !Pattern.matches(regex, value)) {
             addNotification(key, "O formato do telefone é inválido. Use (XX) XXXXX-XXXX ou +55XXXXXXXXXXX.");
         }
         return this;
     }
 
     public Contract phoneLengthBetween(String value, String key) {
-        if (value != null && (value.length() < 10 || value.length() > 13)) {
+        if ( (value.length() < 10 || value.length() > 13)) {
             addNotification(key, "O número de telefone deve ter entre 10 e 13 dígitos.");
         }
         return this;

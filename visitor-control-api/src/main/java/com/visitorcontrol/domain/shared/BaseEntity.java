@@ -1,7 +1,7 @@
 package com.visitorcontrol.domain.shared;
 import java.util.UUID;
 
-public abstract class BaseEntity extends Notifiable {
+public abstract class BaseEntity extends Notifiable{
 
     private UUID id;
 
@@ -12,4 +12,6 @@ public abstract class BaseEntity extends Notifiable {
     public UUID getId(){
         return id;
     }
+
+    public void setId(UUID id) {this.id = id;}
 }

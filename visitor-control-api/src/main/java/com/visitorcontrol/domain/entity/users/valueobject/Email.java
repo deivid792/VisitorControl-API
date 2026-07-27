@@ -1,4 +1,4 @@
-package com.visitorcontrol.domain.valueobject;
+package com.visitorcontrol.domain.entity.users.valueobject;
 
 import com.visitorcontrol.domain.shared.Contract;
 import com.visitorcontrol.domain.shared.Notifiable;
@@ -7,7 +7,7 @@ public final class Email extends Notifiable {
 
     private final String value;
 
-    private Email(){
+    protected Email(){
         this.value = null;
     }
 
